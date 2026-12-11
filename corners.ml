@@ -162,7 +162,7 @@ let test () =
   assert (equal (of_word "") identity);
   assert (equal (of_word "R U R' U'") (mul (mul r u) (mul (inv r) (inv u))));
   assert (equal (of_word "U2") (mul u u));
-  (* le supertwist n'est pas dans G (A4) *)
+  (* le supertwist n'est pas dans G*)
   let t = { perm = identity.perm; ori = Array.make n 1 } in
   assert (phi t = 1 && not (in_g t));
   print_endline "corners : OK"
