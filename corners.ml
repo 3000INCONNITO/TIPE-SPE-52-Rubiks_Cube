@@ -1,12 +1,3 @@
-(* corners.ml : le groupe G du 2x2x2, coin DLB fixe  (DM, parties 0 et A)
-   Une position est un couple (perm, ori) :
-   - perm.(i) = destination de la piece qui est en i
-   - ori.(i)  = torsion (mod 3) ajoutee a cette piece
-   Produit "g puis h" :
-     (g h).perm.(i) = h.perm.(g.perm.(i))
-     (g h).ori.(i)  = g.ori.(i) + h.ori.(g.perm.(i))   (mod 3)
-   Coins : 0=UFR 1=UFL 2=UBL 3=UBR 4=DFR 5=DFL 6=DBR  (DLB est fixe) *)
-
 type t = { perm : int array; ori : int array }
 
 let n = 7
@@ -158,7 +149,7 @@ let of_word (w: string): t =
 			| _ -> failwith "error"
 	) identity words
 
-(* ---- Tests fournis ---- *)
+
 let test () =
 	assert (equal (mul identity u) u);
 	assert (equal (mul u (inv u)) identity);
