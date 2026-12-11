@@ -136,25 +136,27 @@ let get_perm(word: string): t =
 
 
 (*Renvoie la permutation associée à un mot sur U, R, F*)
-(* let of_word (w: string): t =
-	let 
+let of_word (w: string): t =
 	let words = String.split_on_char ' ' w in
-	Array.fold_left (
+	List.fold_left (
 		fun perm w ->
 			match w with
-			| "U" -> mul g (get_perm "U")
-			| "U'" -> mul g (get_perm "U'")
-			| "U2" -> mul g (get_perm "U'")
+			| "U" ->  mul perm (get_perm "U")
+			| "U'" -> mul perm (get_perm "U'")
+			| "U2" -> mul perm (get_perm "U2")
 			
-			| "R" ->
-			| "R'" ->
-			| "R2" ->
+			| "R" ->  mul perm (get_perm "R")
+			| "R'" -> mul perm (get_perm "R'")
+			| "R2" -> mul perm (get_perm "R2")
 			
-			| "F" ->
-			| "F'" ->
-			| "F2" ->
+			| "F" ->  mul perm (get_perm "F")
+			| "F'" -> mul perm (get_perm "F'")
+			| "F2" -> mul perm (get_perm "F2")
 
-	) *)
+			| "" -> perm
+
+			| _ -> failwith "error"
+	) identity words
 
 (* ---- Tests fournis ---- *)
 let test () =
@@ -166,10 +168,10 @@ let test () =
   assert (sign u = -1 && sign (mul u u) = 1);
   assert (Array.length gens_qtm = 6 && Array.length gens_htm = 9);
   assert (fst gens_qtm.(1) = "U'" && equal (snd gens_qtm.(1)) (inv u));
-  (*assert (equal (of_word "") identity);
+  assert (equal (of_word "") identity);
   assert (equal (of_word "R U R' U'") (mul (mul r u) (mul (inv r) (inv u))));
   assert (equal (of_word "U2") (mul u u));
   (* le supertwist n'est pas dans G (A4) *)
   let t = { perm = identity.perm; ori = Array.make n 1 } in
-  assert (phi t = 1 && not (in_g t)); *)
+  assert (phi t = 1 && not (in_g t));
   print_endline "corners : OK"
